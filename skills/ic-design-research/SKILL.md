@@ -38,3 +38,32 @@ description: IC design research support — RTL review, synthesis/timing analysi
 
 - 关键路径修复先试流水线、重定时和逻辑重构，再考虑换库单元或放宽约束，并量化每一步的收益。
 - 面积或功耗超标时先找占比最高的模块做帕累托分析，不平均优化所有模块。
+
+## Evidence gates and reporting discipline
+
+Methods below are original distillations, inspired by public agent-workflow
+practice in the cascode-ai repositories (analog-canvas, analog-bibles,
+analog-canvas-pdks, vibe-attention-rtl); no code or text is copied.
+
+- Electrical correctness is its own gate: a legal netlist, a tidy drawing,
+  clean DRC/LVS, or a simulator exit code of 0 never proves a specification
+  is met. Claim convergence only with simulation and model evidence (PVT
+  corners, model version, load and stimulus conditions); name what remains
+  unverified instead of reporting "it ran" as a result.
+- Keep evidence classes separate: silicon/board measurements, simulation,
+  and synthesis or behavioural estimates never share one column. State
+  exclusions next to area/power/energy numbers (pads, IO, clock tree, SRAM
+  macros, parasitics) and give a rerunnable script or CSV replay for key
+  comparisons.
+- Propagate invalidation: when a shared model, PDK, sub-block, or constraint
+  changes, re-qualify every dependent device or unit, keep unchanged
+  controls to attribute the delta, and list unsupported cases explicitly.
+  Record model, engine version, temperature, bias, analysis type, probes,
+  and tolerances with each qualification.
+- Reuse evidence only for the same candidate, inputs, configuration, and
+  environment; a fix, rebase, or model swap invalidates it. In handoffs and
+  commits, list checks actually run and outstanding checks separately.
+- Bind approvals to a content fingerprint of the reviewed file set; any
+  file change voids the approval until re-review. Pick the cheapest check
+  that can prove the behaviour (single-point simulation, then corners,
+  then full regression) instead of defaulting to the full suite.
