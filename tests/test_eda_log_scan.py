@@ -147,6 +147,24 @@ class TestScanLog(unittest.TestCase):
         self.assertEqual(result["counts"]["warning"], 1)
         self.assertEqual(result["slack_min"], {"wns": -0.5, "tns": -0.25})
 
+    def test_clean_timing_summary_does_not_trip_gates(self):
+        result = eda_log_scan.scan_lines([
+            "Timing: no violations found\n",
+            "Errors: none\n",
+            "Warnings: none\n",
+            "negative slack: none\n",
+            "0 timing violations\n",
+        ])
+        self.assertEqual(result["counts"]["error"], 0)
+        self.assertEqual(result["counts"]["warning"], 0)
+        self.assertEqual(result["counts"]["timing_fail"], 0)
+        # Real failures on other lines still count.
+        result = eda_log_scan.scan_lines([
+            "Timing: no violations found\n",
+            "timing violation on clk_a\n",
+        ])
+        self.assertEqual(result["counts"]["timing_fail"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
