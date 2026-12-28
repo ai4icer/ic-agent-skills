@@ -49,10 +49,17 @@ _SLACK_VALUE = {
 _ZERO_SUMMARY = {
     "error": re.compile(
         r"\b(?:no|0|zero)\s+(?:errors?|fatal)\b"
-        r"|\berrors?\s*(?:count\s*)?[:=]\s*0\b", re.I),
+        r"|\berrors?\s*(?:count\s*)?[:=]\s*(?:0|none)\b", re.I),
     "warning": re.compile(
         r"\b(?:no|0|zero)\s+warnings?\b"
-        r"|\bwarnings?\s*(?:count\s*)?[:=]\s*0\b", re.I),
+        r"|\bwarnings?\s*(?:count\s*)?[:=]\s*(?:0|none)\b", re.I),
+    # Clean timing summaries ("Timing: no violations found",
+    # "negative slack: none") must not trip --fail-on-error either.
+    "timing_fail": re.compile(
+        r"\b(?:no|0|zero)\s+(?:timing\s+)?(?:violations?|failures?)\b"
+        r"|\btiming\s+(?:violations?|failures?)\s*[:=]\s*(?:0|none)\b"
+        r"|\bno negative slack\b"
+        r"|\bnegative slack\s*[:=]\s*(?:0|none|no)\b", re.I),
 }
 
 
