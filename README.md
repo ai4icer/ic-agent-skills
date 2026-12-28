@@ -68,3 +68,7 @@ Frontmatter uses English for cross-agent discovery; most bodies are written in C
 ## License
 
 [MIT](LICENSE)
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=ai4icer/ic-design-agent-skills&type=Date)](https://star-history.com/#ai4icer/ic-design-agent-skills&Date)
