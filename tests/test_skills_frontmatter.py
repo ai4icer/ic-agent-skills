@@ -28,6 +28,7 @@ EXPECTED_SKILLS = {
     "physical-backend-packaging",
     "device-layout-effects",
     "deepseek-search",
+    "agentic-eda-scaffold",
 }
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(((?:references|scripts|examples)/[^)#\s]+)\)")

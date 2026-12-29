@@ -2,7 +2,7 @@
 
 # IC 设计 Agent 技能
 
-面向日常使用 AI 编程与科研助手的 IC 设计人员，收录 **11 套通用 Agent 技能**——覆盖数字 RTL 与验证、模拟/混合信号与射频设计、模拟版图 10 阶段闭环签核、Virtuoso/Verilog-A 工作流、原理图绘制与校验、远端 EDA 连通排查以及科研与工具评估。每套技能均为自包含的 `SKILL.md` 操作指南（英文 YAML 前置元数据 + 清晰正文），并附离线校验脚本与隐私扫描门禁。
+面向日常使用 AI 编程与科研助手的 IC 设计人员，收录 **19 套通用 Agent 技能**——覆盖数字 RTL 与验证、模拟/混合信号与射频设计、模拟版图 10 阶段闭环签核、Virtuoso/Verilog-A 工作流、原理图绘制与校验、远端 EDA 连通排查以及科研与工具评估。每套技能均为自包含的 `SKILL.md` 操作指南（英文 YAML 前置元数据 + 清晰正文），并附离线校验脚本与隐私扫描门禁。
 
 ## 技能列表
 
@@ -43,6 +43,7 @@
 |---|---|---|
 | [`skills/ai-paper-research`](skills/ai-paper-research/SKILL.md) | 文献检索与筛选、精读、跨论文对比矩阵、复现规划（arXiv / IEEE / ISSCC / DAC / JSSC） | 调研某一主题、公平比较已发表成果、制定复现计划 |
 | [`skills/ic-ai-tool-evaluation`](skills/ic-ai-tool-evaluation/SKILL.md) | 模拟 IC 与 AI 科研工具的证据核验、固定版本安装、入口复验与定期追踪规范 | 评估 GitHub 技能/插件、agent harness 或 MCP 服务 |
+| [`skills/agentic-eda-scaffold`](skills/agentic-eda-scaffold/SKILL.md) | 裁判闭环 scaffold 形态（提炼自 lamda-bbo/Agentic-EDA，MIT）：确定性小引擎 + 时间盒故障分支手册 + 独立裁判契约，强模型造、弱模型复用 | 设计数字 P&R、时序收敛或行为级优化的 agent harness |
 
 ## 内置脚本与测试
 
@@ -70,6 +71,7 @@ python3 -m unittest discover -s tests -v                    # 运行离线单测
 - [`ai4icer/analog-agent-skills`](https://github.com/ai4icer/analog-agent-skills) — 配套确定性 Python/MCP 数值检查器（相位噪声积分、杂散模板、ADPLL FoM）。
 - [`wsunskyr/analog-copilot`](https://github.com/wsunskyr/analog-copilot) — Analog Copilot MCP 服务与原生模拟签核技能库。
 - [`Arcadia-1`](https://github.com/Arcadia-1) — 开源 AMS 技能系列（`virtuoso-bridge-lite`、`gmoverid-skill`、`veriloga-skills`、`analog-circuit-skills`、`ams-skills`、`analog-agents`）。
+- [`lamda-bbo/Agentic-EDA`](https://github.com/lamda-bbo/Agentic-EDA) — MIT 协议的裁判闭环物理设计 agent 研究（arXiv:2612.35488），`agentic-eda-scaffold` 提炼其 skill 形态。
 - [`LouiShark/powerful-matlab-simulink-skill`](https://github.com/LouiShark/powerful-matlab-simulink-skill) — MIT 协议的 Simulink IC 行为建模技能（此处外链致谢，不重复搬运）。
 
 ## 许可证

@@ -4,7 +4,7 @@
 🌐 **Project homepage / 项目主页: https://ai4icer.github.io/ic-agent-skills/**
 English | [简体中文](README.zh-CN.md)
 
-Eleven agent skills for IC designers who work with AI coding/research assistants daily — spanning digital RTL/verification, analog/mixed-signal & RF design, analog layout signoff, Virtuoso/Verilog-A workflows, schematic generation, EDA operations, and research methodology. Each skill is a self-contained `SKILL.md` playbook (YAML frontmatter + Markdown) that encodes what to check first, what evidence to demand, and what mistakes to avoid.
+Nineteen agent skills for IC designers who work with AI coding/research assistants daily — spanning digital RTL/verification, analog/mixed-signal & RF design, analog layout signoff, Virtuoso/Verilog-A workflows, schematic generation, EDA operations, and research methodology. Each skill is a self-contained `SKILL.md` playbook (YAML frontmatter + Markdown) that encodes what to check first, what evidence to demand, and what mistakes to avoid.
 
 ## Skills
 
@@ -45,6 +45,7 @@ Eleven agent skills for IC designers who work with AI coding/research assistants
 |---|---|---|
 | [`skills/ai-paper-research`](skills/ai-paper-research/SKILL.md) | Literature search & screening, close reading, cross-paper comparison matrices, reproduction planning (arXiv / IEEE / ISSCC / DAC / JSSC) | Surveying a topic, comparing published results fairly, planning a reproduction |
 | [`skills/ic-ai-tool-evaluation`](skills/ic-ai-tool-evaluation/SKILL.md) | Evidence-based evaluation, pinned installation, verification, and recurring tracking of IC & AI research tools | Assessing GitHub skills, plugins, agent harnesses, or MCP servers |
+| [`skills/agentic-eda-scaffold`](skills/agentic-eda-scaffold/SKILL.md) | Referee-closed-loop scaffold pattern (distilled from lamda-bbo/Agentic-EDA, MIT): deterministic mini-engine + time-boxed fault-branch playbook + independent evaluator contract, strong model builds, weaker models reuse | Designing agent harnesses for digital P&R, timing closure, or behavioral-model optimization loops |
 
 ## Bundled Scripts & Tests
 
@@ -72,6 +73,7 @@ Frontmatter uses English for cross-agent discovery; most bodies are written in C
 - [`ai4icer/analog-agent-skills`](https://github.com/ai4icer/analog-agent-skills) — companion deterministic Python/MCP checkers for PLL phase-noise, jitter integration, spur masks, and FoM.
 - [`wsunskyr/analog-copilot`](https://github.com/wsunskyr/analog-copilot) — Analog Copilot MCP server and native analog sign-off skill library.
 - [`Arcadia-1`](https://github.com/Arcadia-1) — open-source AMS skills (`virtuoso-bridge-lite`, `gmoverid-skill`, `veriloga-skills`, `analog-circuit-skills`, `ams-skills`, `analog-agents`).
+- [`lamda-bbo/Agentic-EDA`](https://github.com/lamda-bbo/Agentic-EDA) — MIT-licensed referee-closed-loop physical-design agent study (arXiv:2612.35488); `agentic-eda-scaffold` distills its skill form.
 - [`LouiShark/powerful-matlab-simulink-skill`](https://github.com/LouiShark/powerful-matlab-simulink-skill) — MIT-licensed Simulink IC behavioral modeling skill (linked here rather than duplicated).
 
 ## License
