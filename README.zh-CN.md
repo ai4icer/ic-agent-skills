@@ -25,6 +25,7 @@
 | [`skills/device-layout-effects`](skills/device-layout-effects/SKILL.md) | 器件版图效应：LDE/WPE/LOD/STI 应力、DNW 衬底网络、FinFET/GAA 量化、背面供电约束 | 匹配阵列、衬底隔离、先进节点版图评审 |
 | [`skills/reliability-signoff`](skills/reliability-signoff/SKILL.md) | EM/IR/热/老化可靠性签核：Black 方程、通孔阵列、电源网格、dummy fill、3D-IC 热 | 电源网格设计与可靠性版图评审 |
 | [`skills/physical-backend-packaging`](skills/physical-backend-packaging/SKILL.md) | 数字物理后端（floorplan/PDN/标准单元）与 2.5D/3D/Chiplet/CPO 先进封装协同、tapeout 签核链 | 后端实现、先进封装、流片闭环 |
+| [`skills/deepseek-search`](skills/deepseek-search/SKILL.md) | 零依赖 DeepSeek 中文搜索客户端（知乎/公众号/论坛），显式付费门禁 | 内置搜索中文召回弱时 |
 | [`skills/virtuoso-ic-design`](skills/virtuoso-ic-design/SKILL.md) | Cadence Virtuoso SKILL 安全规范、原理图/符号/版图自动化、Spectre/ADE Maestro、DRC/LVS/GDS 与 `virtuoso-bridge` | 编写调试 SKILL 脚本、自动化 Virtuoso 流程与仿真排障 |
 | [`skills/verilog-ams-veriloga`](skills/verilog-ams-veriloga/SKILL.md) | Verilog-A / Verilog-AMS discipline/nature、模拟块、贡献语句、噪声、收敛辅助与 Spectre/AMS 接入 | 编写或调试 `.va`/`.vams` 行为模型与混合信号连接规则 |
 | [`skills/rf-wakeup-receiver`](skills/rf-wakeup-receiver/SKILL.md) | nW 级无源 1-D/2-D SFED 射频唤醒接收机解析公式与 Spectre 验证模板（基于 *IEEE JSSC* 2026） | 设计或复现超低功耗 OOK 唤醒接收机与 SFED 包络检波器 |

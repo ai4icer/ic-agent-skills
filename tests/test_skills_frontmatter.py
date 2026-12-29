@@ -27,6 +27,7 @@ EXPECTED_SKILLS = {
     "data-converter-layout",
     "physical-backend-packaging",
     "device-layout-effects",
+    "deepseek-search",
 }
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(((?:references|scripts|examples)/[^)#\s]+)\)")
