@@ -1,7 +1,7 @@
 # IC Design Agent Skills
 
 
-🌐 **Project homepage / 项目主页: https://ai4icer.github.io/ic-design-agent-skills/**
+🌐 **Project homepage / 项目主页: https://ai4icer.github.io/ic-agent-skills/**
 English | [简体中文](README.zh-CN.md)
 
 Eleven agent skills for IC designers who work with AI coding/research assistants daily — spanning digital RTL/verification, analog/mixed-signal & RF design, analog layout signoff, Virtuoso/Verilog-A workflows, schematic generation, EDA operations, and research methodology. Each skill is a self-contained `SKILL.md` playbook (YAML frontmatter + Markdown) that encodes what to check first, what evidence to demand, and what mistakes to avoid.
@@ -80,4 +80,4 @@ Frontmatter uses English for cross-agent discovery; most bodies are written in C
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=ai4icer/ic-design-agent-skills&type=Date)](https://star-history.com/#ai4icer/ic-design-agent-skills&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=ai4icer/ic-agent-skills&type=Date)](https://star-history.com/#ai4icer/ic-agent-skills&Date)
