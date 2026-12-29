@@ -19,6 +19,12 @@
 |---|---|---|
 | [`skills/analog-ic-research`](skills/analog-ic-research/SKILL.md) | 规格表、gm/ID 选型、噪声与失配、环路稳定性、PVT 角、版图与后仿闭环 | 运放、OTA、LDO、Bandgap、PLL、ADC/DAC 设计分析与评审 |
 | [`skills/analog-layout-flow`](skills/analog-layout-flow/SKILL.md) | 工艺无关的模拟/混信号版图 10 阶段门禁闭环：`m` 拆分与关联 Dummy、2D 共质心布局、45° 交叉与互耦 `C_cc` 控制、共面屏蔽、连续保护环/闩锁、EM 单孔审计、Calibre 签核、配对后仿与交付校验脚本 | 规划、实现、审计或复审冻结模拟/混合信号 IC 版图 |
+| [`skills/rf-layout`](skills/rf-layout/SKILL.md) | RF/毫米波版图规则：螺旋电感、PGS、巴伦、多指 RF 管、PA/LNA/混频/SerDes 前端、EM-PEX 切分 | 设计或评审 RF/毫米波/高速模拟版图 |
+| [`skills/power-hv-esd-layout`](skills/power-hv-esd-layout/SKILL.md) | 功率管阵列、BCD/LDMOS 高压版图、ESD 钳位与镇流、闩锁保护环 | 规划或评审功率/高压/ESD 模块 |
+| [`skills/data-converter-layout`](skills/data-converter-layout/SKILL.md) | ADC/DAC 版图：CDAC 阵列与屏蔽、动态比较器回踢、采样电荷注入、R-2R 匹配 | 设计或审计 SAR/流水线/TI-ADC 与 DAC 版图 |
+| [`skills/device-layout-effects`](skills/device-layout-effects/SKILL.md) | 器件版图效应：LDE/WPE/LOD/STI 应力、DNW 衬底网络、FinFET/GAA 量化、背面供电约束 | 匹配阵列、衬底隔离、先进节点版图评审 |
+| [`skills/reliability-signoff`](skills/reliability-signoff/SKILL.md) | EM/IR/热/老化可靠性签核：Black 方程、通孔阵列、电源网格、dummy fill、3D-IC 热 | 电源网格设计与可靠性版图评审 |
+| [`skills/physical-backend-packaging`](skills/physical-backend-packaging/SKILL.md) | 数字物理后端（floorplan/PDN/标准单元）与 2.5D/3D/Chiplet/CPO 先进封装协同、tapeout 签核链 | 后端实现、先进封装、流片闭环 |
 | [`skills/virtuoso-ic-design`](skills/virtuoso-ic-design/SKILL.md) | Cadence Virtuoso SKILL 安全规范、原理图/符号/版图自动化、Spectre/ADE Maestro、DRC/LVS/GDS 与 `virtuoso-bridge` | 编写调试 SKILL 脚本、自动化 Virtuoso 流程与仿真排障 |
 | [`skills/verilog-ams-veriloga`](skills/verilog-ams-veriloga/SKILL.md) | Verilog-A / Verilog-AMS discipline/nature、模拟块、贡献语句、噪声、收敛辅助与 Spectre/AMS 接入 | 编写或调试 `.va`/`.vams` 行为模型与混合信号连接规则 |
 | [`skills/rf-wakeup-receiver`](skills/rf-wakeup-receiver/SKILL.md) | nW 级无源 1-D/2-D SFED 射频唤醒接收机解析公式与 Spectre 验证模板（基于 *IEEE JSSC* 2026） | 设计或复现超低功耗 OOK 唤醒接收机与 SFED 包络检波器 |

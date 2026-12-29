@@ -21,6 +21,12 @@ EXPECTED_SKILLS = {
     "circuit-schematic",
     "cadence-copilot-operations",
     "ic-ai-tool-evaluation",
+    "power-hv-esd-layout",
+    "rf-layout",
+    "reliability-signoff",
+    "data-converter-layout",
+    "physical-backend-packaging",
+    "device-layout-effects",
 }
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(((?:references|scripts|examples)/[^)#\s]+)\)")
