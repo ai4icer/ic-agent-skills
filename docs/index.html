@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IC Skill Shelf — 11 evidence-first agent skills for chip design</title>
-<meta name="description" content="11 evidence-first agent skills for IC design: RTL verification, analog/RF, layout signoff, Virtuoso workflows, paper research. For Claude Code and Codex.">
+<title>IC Skill Shelf — 17 evidence-first agent skills for chip design</title>
+<meta name="description" content="17 evidence-first agent skills for IC design: RTL verification, analog/RF, layout signoff, Virtuoso workflows, paper research. For Claude Code and Codex.">
 <link rel="canonical" href="https://ai4icer.github.io/ic-design-agent-skills/">
 <link rel="alternate" hreflang="en" href="https://ai4icer.github.io/ic-design-agent-skills/">
 <link rel="alternate" hreflang="zh-CN" href="https://ai4icer.github.io/ic-design-agent-skills/zh/">
@@ -45,7 +45,7 @@ footer{display:flex;justify-content:space-between;padding:26px 5vw;border-top:1p
 <div>
 <div class="eyebrow">Evidence-first · SKILL.md</div>
 <h1>Skills for<br><span class="l2">chip design.</span></h1>
-<p class="lede">Eleven playbooks that teach coding agents how IC design actually gets verified — RTL, analog/RF, layout signoff, Virtuoso, papers. Evidence first, always.</p>
+<p class="lede">Seventeen playbooks that teach coding agents how IC design actually gets verified — RTL, analog/RF, layout signoff, Virtuoso, papers. Evidence first, always.</p>
 <div class="big"><span id="count">0</span><small> skills</small></div>
 <div class="bigcap">agent skills · Claude Code / Codex · evidence gates built in</div>
 <a class="cta" href="https://github.com/ai4icer/ic-design-agent-skills">Browse the shelf</a>
@@ -53,16 +53,17 @@ footer{display:flex;justify-content:space-between;padding:26px 5vw;border-top:1p
 </div>
 <div class="stage">
 <canvas id="cv" width="900" height="620" aria-label="Phase noise curve being drawn with jitter integration shading"></canvas>
-<div class="figcap">11 skills in orbit · hover a node</div>
+<div class="figcap">17 skills in orbit · hover a node</div>
 </div>
 </section>
 
 <main>
-<h2>Eleven playbooks, one discipline</h2>
+<h2>Seventeen playbooks, one discipline</h2>
 <div class="grid">
 <div class="card"><h3>RTL &amp; verification</h3><p>hdl-verification · ic-design-research — testbenches, assertions, timing closure.</p></div>
-<div class="card"><h3>Analog / RF</h3><p>analog-ic-research · rf-wakeup-receiver · verilog-ams-veriloga — sizing and behavioral models.</p></div>
-<div class="card"><h3>Layout &amp; Virtuoso</h3><p>analog-layout-flow · virtuoso-ic-design · cadence-copilot-operations · circuit-schematic.</p></div>
+<div class="card"><h3>Analog / RF</h3><p>analog-ic-research · rf-layout · rf-wakeup-receiver · verilog-ams-veriloga — sizing, RF layout, behavioral models.</p></div>
+<div class="card"><h3>Layout &amp; Virtuoso</h3><p>analog-layout-flow · power-hv-esd-layout · data-converter-layout · device-layout-effects · reliability-signoff · virtuoso-ic-design · cadence-copilot-operations · circuit-schematic.</p></div>
+<div class="card"><h3>Backend &amp; packaging</h3><p>physical-backend-packaging — floorplan, PDN, Chiplet/CPO co-design, tapeout chain.</p></div>
 <div class="card"><h3>Research</h3><p>ai-paper-research · ic-ai-tool-evaluation — literature and tool audits with sources.</p></div>
 </div>
 <h2 id="quickstart">Quickstart</h2>
@@ -92,15 +93,15 @@ fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(function
 }catch(e){}})();
 
 // count-up
-(function(){var el=document.getElementById('count'),t=11,s=null;
+(function(){var el=document.getElementById('count'),t=17,s=null;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=t;return}
 function step(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/1400);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
 requestAnimationFrame(step)})();
 
-// 11 skill nodes in orbit
+// 17 skill nodes in orbit
 (function(){
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
-var names=['ai-paper-research','analog-ic-research','analog-layout-flow','cadence-copilot','circuit-schematic','hdl-verification','ic-ai-tool-eval','ic-design-research','rf-wakeup-rx','verilog-ams','virtuoso-ic-design'];
+var names=['ai-paper-research','analog-ic-research','analog-layout-flow','cadence-copilot','circuit-schematic','hdl-verification','ic-ai-tool-eval','ic-design-research','rf-wakeup-rx','verilog-ams','virtuoso-ic-design','rf-layout','power-hv-esd','data-converter','device-effects','reliability','backend-packaging'];
 var cx=W/2,cy=H/2,hover=-1;
 cv.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();
  var mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;hover=-1;
@@ -111,7 +112,7 @@ function draw(t){
  ctx.clearRect(0,0,W,H);pos=[];
  // orbit rings
  [150,225,295].forEach(function(r){ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.strokeStyle='#2a2f3a';ctx.lineWidth=1;ctx.stroke()});
- var lit=Math.floor(t/900)%11;
+ var lit=Math.floor(t/900)%17;
  names.forEach(function(n,i){
   var ring=[150,225,295][i%3],a=t/9000*(i%2? -1:1)+i*2.399;
   var x=cx+ring*Math.cos(a),y=cy+ring*Math.sin(a)*0.92;pos.push([x,y]);

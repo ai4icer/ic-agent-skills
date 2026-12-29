@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IC Skill Shelf 芯片设计智能体技能库 — 11 个证据优先技能</title>
-<meta name="description" content="11 个证据优先的芯片设计智能体技能：RTL 验证、模拟/射频、版图签核、Virtuoso 工作流、论文调研。适配 Claude Code 与 Codex。关键词：芯片设计智能体技能、EDA、Virtuoso、版图签核、RTL验证。">
+<title>IC Skill Shelf 芯片设计智能体技能库 — 17 个证据优先技能</title>
+<meta name="description" content="17 个证据优先的芯片设计智能体技能：RTL 验证、模拟/射频、版图签核、Virtuoso 工作流、论文调研。适配 Claude Code 与 Codex。关键词：芯片设计智能体技能、EDA、Virtuoso、版图签核、RTL验证。">
 <link rel="canonical" href="https://ai4icer.github.io/ic-design-agent-skills/zh/">
 <link rel="alternate" hreflang="en" href="https://ai4icer.github.io/ic-design-agent-skills/">
 <link rel="alternate" hreflang="zh-CN" href="https://ai4icer.github.io/ic-design-agent-skills/zh/">
@@ -45,7 +45,7 @@ footer{display:flex;justify-content:space-between;padding:26px 5vw;border-top:1p
 <div>
 <div class="eyebrow">证据优先 · SKILL.md</div>
 <h1>为芯片设计<br><span class="l2">而生的技能。</span></h1>
-<p class="lede">11 本操作手册，教编程智能体芯片设计到底如何验证——RTL、模拟/射频、版图签核、Virtuoso、论文。证据永远优先。</p>
+<p class="lede">17 本操作手册，教编程智能体芯片设计到底如何验证——RTL、模拟/射频、版图签核、Virtuoso、论文。证据永远优先。</p>
 <div class="big"><span id="count">0</span><small> 个技能</small></div>
 <div class="bigcap">智能体技能 · Claude Code / Codex · 内置证据门禁</div>
 <a class="cta" href="https://github.com/ai4icer/ic-design-agent-skills">浏览技能库</a>
@@ -53,7 +53,7 @@ footer{display:flex;justify-content:space-between;padding:26px 5vw;border-top:1p
 </div>
 <div class="stage">
 <canvas id="cv" width="900" height="620" aria-label="Phase noise curve being drawn with jitter integration shading"></canvas>
-<div class="figcap">11 个技能环绕 · 悬停查看</div>
+<div class="figcap">17 个技能环绕 · 悬停查看</div>
 </div>
 </section>
 
@@ -61,8 +61,9 @@ footer{display:flex;justify-content:space-between;padding:26px 5vw;border-top:1p
 <h2>十一本手册，一套纪律</h2>
 <div class="grid">
 <div class="card"><h3>RTL 与验证</h3><p>hdl-verification · ic-design-research——测试平台、断言、时序收敛。</p></div>
-<div class="card"><h3>模拟 / 射频</h3><p>analog-ic-research · rf-wakeup-receiver · verilog-ams-veriloga——尺寸设计与行为模型。</p></div>
-<div class="card"><h3>版图与 Virtuoso</h3><p>analog-layout-flow · virtuoso-ic-design · cadence-copilot-operations · circuit-schematic。</p></div>
+<div class="card"><h3>模拟 / 射频</h3><p>analog-ic-research · rf-layout · rf-wakeup-receiver · verilog-ams-veriloga——尺寸设计、射频版图与行为模型。</p></div>
+<div class="card"><h3>版图与 Virtuoso</h3><p>analog-layout-flow · power-hv-esd-layout · data-converter-layout · device-layout-effects · reliability-signoff · virtuoso-ic-design · cadence-copilot-operations · circuit-schematic。</p></div>
+<div class="card"><h3>后端与封装</h3><p>physical-backend-packaging——floorplan、PDN、Chiplet/CPO 协同、tapeout 签核链。</p></div>
 <div class="card"><h3>研究</h3><p>ai-paper-research · ic-ai-tool-evaluation——带出处的文献与工具审计。</p></div>
 </div>
 <h2 id="quickstart">快速开始</h2>
@@ -92,15 +93,15 @@ fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(function
 }catch(e){}})();
 
 // count-up
-(function(){var el=document.getElementById('count'),t=11,s=null;
+(function(){var el=document.getElementById('count'),t=17,s=null;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=t;return}
 function step(ts){if(!s)s=ts;var p=Math.min(1,(ts-s)/1400);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
 requestAnimationFrame(step)})();
 
-// 11 skill nodes in orbit
+// 17 skill nodes in orbit
 (function(){
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
-var names=['ai-paper-research','analog-ic-research','analog-layout-flow','cadence-copilot','circuit-schematic','hdl-verification','ic-ai-tool-eval','ic-design-research','rf-wakeup-rx','verilog-ams','virtuoso-ic-design'];
+var names=['ai-paper-research','analog-ic-research','analog-layout-flow','cadence-copilot','circuit-schematic','hdl-verification','ic-ai-tool-eval','ic-design-research','rf-wakeup-rx','verilog-ams','virtuoso-ic-design','rf-layout','power-hv-esd','data-converter','device-effects','reliability','backend-packaging'];
 var cx=W/2,cy=H/2,hover=-1;
 cv.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();
  var mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;hover=-1;
@@ -111,7 +112,7 @@ function draw(t){
  ctx.clearRect(0,0,W,H);pos=[];
  // orbit rings
  [150,225,295].forEach(function(r){ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.strokeStyle='#2a2f3a';ctx.lineWidth=1;ctx.stroke()});
- var lit=Math.floor(t/900)%11;
+ var lit=Math.floor(t/900)%17;
  names.forEach(function(n,i){
   var ring=[150,225,295][i%3],a=t/9000*(i%2? -1:1)+i*2.399;
   var x=cx+ring*Math.cos(a),y=cy+ring*Math.sin(a)*0.92;pos.push([x,y]);
