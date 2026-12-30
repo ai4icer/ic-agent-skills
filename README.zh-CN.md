@@ -68,7 +68,7 @@ python3 -m unittest discover -s tests -v                    # 运行离线单测
 
 ## 相关与上游项目
 
-- [`ai4icer/analog-agent-skills`](https://github.com/ai4icer/analog-agent-skills) — 配套确定性 Python/MCP 数值检查器（相位噪声积分、杂散模板、ADPLL FoM）。
+- [`ai4icer/analog-checker-mcp`](https://github.com/ai4icer/analog-checker-mcp) — 配套确定性 Python/MCP 数值检查器（相位噪声积分、杂散模板、ADPLL FoM 等，原名 `analog-agent-skills`）。
 - [`wsunskyr/analog-copilot`](https://github.com/wsunskyr/analog-copilot) — Analog Copilot MCP 服务与原生模拟签核技能库。
 - [`Arcadia-1`](https://github.com/Arcadia-1) — 开源 AMS 技能系列（`virtuoso-bridge-lite`、`gmoverid-skill`、`veriloga-skills`、`analog-circuit-skills`、`ams-skills`、`analog-agents`）。
 - [`lamda-bbo/Agentic-EDA`](https://github.com/lamda-bbo/Agentic-EDA) — MIT 协议的裁判闭环物理设计 agent 研究（arXiv:2612.35488），`agentic-eda-scaffold` 提炼其 skill 形态。

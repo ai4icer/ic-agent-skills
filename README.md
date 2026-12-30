@@ -70,7 +70,7 @@ Frontmatter uses English for cross-agent discovery; most bodies are written in C
 
 ## Related & Upstream Projects
 
-- [`ai4icer/analog-agent-skills`](https://github.com/ai4icer/analog-agent-skills) — companion deterministic Python/MCP checkers for PLL phase-noise, jitter integration, spur masks, and FoM.
+- [`ai4icer/analog-checker-mcp`](https://github.com/ai4icer/analog-checker-mcp) — companion deterministic Python/MCP checkers for PLL phase-noise, jitter integration, spur masks, FoM, and analog/layout checks (formerly `analog-agent-skills`).
 - [`wsunskyr/analog-copilot`](https://github.com/wsunskyr/analog-copilot) — Analog Copilot MCP server and native analog sign-off skill library.
 - [`Arcadia-1`](https://github.com/Arcadia-1) — open-source AMS skills (`virtuoso-bridge-lite`, `gmoverid-skill`, `veriloga-skills`, `analog-circuit-skills`, `ams-skills`, `analog-agents`).
 - [`lamda-bbo/Agentic-EDA`](https://github.com/lamda-bbo/Agentic-EDA) — MIT-licensed referee-closed-loop physical-design agent study (arXiv:2612.35488); `agentic-eda-scaffold` distills its skill form.
