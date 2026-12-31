@@ -49,3 +49,32 @@ Spectre testbench templates, and SNR/sensitivity waterfall extraction workflow.
    3. L-type MN + SFED S-parameters (`sp` for $S_{11}$) and passive voltage gain (`ac` / `sp`).
    4. Individual BB blocks (`dc`, `ac`, `noise`, `tran`, `montecarlo` mismatch).
    5. Multi-timescale top-level integration (true RF OOK transient + BB-noise MDR/FAR waterfall + PVT corners).
+
+## Duty-Cycled Correlator Wake-Up: Average-Power and Latency Budget
+
+Applies to OOK/BFSK wake-up receivers that duty-cycle the RF front end against a
+known wake-up code. Failure boundary: the budget below assumes interference-free
+code detection; in-band blockers, adjacent-channel energy, and clock drift between
+transmitter and receiver change both miss and false-alarm rates and must be
+budgeted separately.
+
+- **Average power is a duty-cycle product, not a block spec**: report
+  `P_avg = P_on * D + P_sleep * (1 - D) + E_wake / T_period`, with the on-power,
+  duty cycle `D`, sleep power, and per-wake startup energy each stated. A
+  microwatt average built on an unstated duty cycle is not comparable.
+- **Latency and sensitivity trade through code length**: longer correlation codes
+  buy processing gain (sensitivity) at linear latency cost. State code length,
+  chip rate, and the resulting worst-case detection latency together; quoting
+  sensitivity without latency hides the trade.
+- **Two-step screening cuts duty cycle**: check a short code segment first at low
+  duty cycle and only stay on for full-code verification after a threshold
+  crossing. Budget the false-wake rate of the first stage explicitly — it sets
+  how often the expensive second stage runs, hence the true average power.
+- **MDR/FAR are a pair**: report missed-detection rate and false-alarm rate at the
+  same threshold and input level. Sensitivity quoted at an unspecified FAR, or
+  FAR quoted far above sensitivity, is not a usable operating point.
+- **Startup energy can dominate**: crystal/PLL relock and bias settling per wake
+  event often exceed the correlation energy at low duty cycles. Measure or bound
+  `E_wake` before claiming the duty-cycle saving.
+- **Sensitivity definition**: state modulation, data/chip rate, and whether the
+  number is conducted or radiated, and whether matching-network loss is included.
