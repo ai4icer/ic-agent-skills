@@ -22,9 +22,12 @@ _ANSI_RE = re.compile(
     r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[@-Z\\-_]")
 
 PATTERNS = {
-    "error": re.compile(r"\b(errors?|fatals?|critical warnings?)\b", re.I),
-    # Negative lookbehind: "critical warning" is an error, not also a warning.
-    "warning": re.compile(r"(?<!critical )\bwarnings?\b", re.I),
+    # \s+ between critical/warning: tools align columns with tabs or
+    # double spaces, and "Critical\tWarning" must stay an error.
+    "error": re.compile(r"\b(errors?|fatals?|critical\s+warnings?)\b", re.I),
+    # "critical warning" is an error, not also a warning; the variable
+    # gap rules out a lookbehind, so scan_lines filters those matches.
+    "warning": re.compile(r"\bwarnings?\b", re.I),
     "slack": re.compile(r"\b(WNS|TNS|slack)\b", re.I),
     "timing_fail": re.compile(r"(timing.*(fail|violat)|negative slack)", re.I),
 }
@@ -48,8 +51,9 @@ _SLACK_VALUE = {
 # gates on clean runs.
 _ZERO_SUMMARY = {
     "error": re.compile(
-        r"\b(?:no|0|zero)\s+(?:errors?|fatal)\b"
-        r"|\berrors?\s*(?:count\s*)?[:=]\s*(?:0|none)\b", re.I),
+        r"\b(?:no|0|zero)\s+(?:errors?|fatal|critical\s+warnings?)\b"
+        r"|\b(?:errors?|critical\s+warnings?)\s*(?:count\s*)?[:=]\s*(?:0|none)\b",
+        re.I),
     "warning": re.compile(
         r"\b(?:no|0|zero)\s+warnings?\b"
         r"|\bwarnings?\s*(?:count\s*)?[:=]\s*(?:0|none)\b", re.I),
@@ -78,7 +82,16 @@ def scan_lines(lines, limit=20):
         total = lineno
         line = _ANSI_RE.sub("", raw_line)
         for name, pattern in PATTERNS.items():
-            if pattern.search(line):
+            if name == "warning":
+                # Skip warnings that are the tail of "critical warning"
+                # (any whitespace gap); a separate warning on the same
+                # line still counts.
+                matched = any(
+                    not re.search(r"\bcritical\s+$", line[:m.start()], re.I)
+                    for m in pattern.finditer(line))
+            else:
+                matched = pattern.search(line) is not None
+            if matched:
                 zero = _ZERO_SUMMARY.get(name)
                 if zero is not None and zero.search(line):
                     continue

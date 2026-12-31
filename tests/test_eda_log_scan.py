@@ -166,5 +166,18 @@ class TestScanLog(unittest.TestCase):
         self.assertEqual(result["counts"]["timing_fail"], 1)
 
 
+    def test_critical_warning_whitespace_variants_are_errors(self):
+        # Column-aligned logs use tabs / double spaces; these must not
+        # downgrade to a plain warning that --fail-on-error lets pass.
+        result = eda_log_scan.scan_lines([
+            "Critical\tWarning: a\n",
+            "Critical  Warning: b\n",
+            "critical warnings: 0\n",
+            "Critical Warning: c; Warning: d\n",
+        ])
+        self.assertEqual(result["counts"]["error"], 3)
+        self.assertEqual(result["counts"]["warning"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
